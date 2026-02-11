@@ -112,26 +112,6 @@ export default function CompanyPage() {
         <Text variant="body-default-l">Phone: +971 55 978 3637</Text>
       </Column>
 
-      <Line />
-
-      <Column fillWidth gap="s">
-        <Heading as="h2" variant="display-strong-xs">
-          Stripe Verification
-        </Heading>
-        <Text variant="body-default-l">Updated website URL:</Text>
-        <Text variant="body-default-l">https://aleksandraj.vercel.app</Text>
-        <Text variant="body-default-l">Additional verification info:</Text>
-        <Text variant="body-default-l">
-          “This website represents TREASURES HUNTS LTD, a UK registered digital applications
-          company. All products sold are digital mobile applications and software subscriptions
-          delivered electronically.”
-        </Text>
-        <Text variant="body-default-l">Products sold:</Text>
-        <Text variant="body-default-l">
-          “Digital mobile applications, online software platforms, subscription services, and
-          premium app features.”
-        </Text>
-      </Column>
     </Column>
   );
 }
