@@ -1,4 +1,4 @@
-import { Heading, Text, Column, Schema, Meta, Line } from "@once-ui-system/core";
+import { Heading, Text, Column, Schema, Meta, Line, Row } from "@once-ui-system/core";
 import { home, person, baseURL } from "@/resources";
 
 export async function generateMetadata() {
@@ -28,9 +28,17 @@ export default function Home() {
         }}
       />
       <Column fillWidth gap="l" align="center">
-        <Text variant="heading-default-l" onBackground="neutral-weak" align="center">
-          TREASURES HUNTS LTD
-        </Text>
+        <Row
+          background="brand-alpha-weak"
+          border="brand-alpha-medium"
+          radius="full"
+          paddingX="12"
+          paddingY="4"
+        >
+          <Text variant="label-default-s" onBackground="brand-strong">
+            TREASURES HUNTS LTD
+          </Text>
+        </Row>
         <Heading wrap="balance" variant="display-strong-l" align="center">
           Digital Applications & Software Platforms
         </Heading>
@@ -42,25 +50,36 @@ export default function Home() {
       <Line />
 
       <Column fillWidth gap="m">
-        <Heading as="h2" variant="display-strong-xs">
-          About Us
-        </Heading>
-        <Text variant="body-default-l">
-          TREASURES HUNTS LTD is a UK-registered digital technology company focused on developing
-          and distributing mobile applications and web-based software platforms.
-        </Text>
-        <Text variant="body-default-l">
-          We build and operate proprietary digital products that are delivered electronically to
-          customers across the globe.
-        </Text>
-        <Column gap="2">
-          <Text variant="body-default-l">Registered Office:</Text>
-          <Text variant="body-default-l">71–75 Shelton Street</Text>
-          <Text variant="body-default-l">Covent Garden</Text>
-          <Text variant="body-default-l">London</Text>
-          <Text variant="body-default-l">WC2H 9JQ</Text>
-          <Text variant="body-default-l">United Kingdom</Text>
-        </Column>
+        <Row fillWidth horizontal="between" vertical="start" s={{ direction: "column" }} gap="l">
+          <Column flex={2} gap="m">
+            <Heading as="h2" variant="display-strong-xs">
+              About Us
+            </Heading>
+            <Text variant="body-default-l">
+              TREASURES HUNTS LTD is a UK-registered digital technology company focused on
+              developing and distributing mobile applications and web-based software platforms.
+            </Text>
+            <Text variant="body-default-l">
+              We build and operate proprietary digital products that are delivered electronically
+              to customers across the globe.
+            </Text>
+          </Column>
+          <Column
+            flex={1}
+            border="neutral-alpha-weak"
+            background="neutral-alpha-weak"
+            radius="l"
+            padding="l"
+            gap="4"
+          >
+            <Text variant="heading-default-s">Registered Office</Text>
+            <Text variant="body-default-l">71–75 Shelton Street</Text>
+            <Text variant="body-default-l">Covent Garden</Text>
+            <Text variant="body-default-l">London</Text>
+            <Text variant="body-default-l">WC2H 9JQ</Text>
+            <Text variant="body-default-l">United Kingdom</Text>
+          </Column>
+        </Row>
       </Column>
 
       <Line />
@@ -70,12 +89,22 @@ export default function Home() {
           What We Offer
         </Heading>
         <Text variant="body-default-l">We provide digital products including:</Text>
-        <Column gap="4">
-          <Text variant="body-default-l">• Mobile applications (iOS & Android)</Text>
-          <Text variant="body-default-l">• Web-based platforms</Text>
-          <Text variant="body-default-l">• Subscription software services</Text>
-          <Text variant="body-default-l">• Premium digital features & upgrades</Text>
-          <Text variant="body-default-l">• Licensed digital tools</Text>
+        <Column as="ul" gap="6">
+          <Text as="li" variant="body-default-l">
+            Mobile applications (iOS & Android)
+          </Text>
+          <Text as="li" variant="body-default-l">
+            Web-based platforms
+          </Text>
+          <Text as="li" variant="body-default-l">
+            Subscription software services
+          </Text>
+          <Text as="li" variant="body-default-l">
+            Premium digital features & upgrades
+          </Text>
+          <Text as="li" variant="body-default-l">
+            Licensed digital tools
+          </Text>
         </Column>
         <Text variant="body-default-l">
           All products are delivered electronically. No physical goods are sold.
@@ -88,14 +117,31 @@ export default function Home() {
         <Heading as="h2" variant="display-strong-xs">
           How It Works
         </Heading>
-        <Text variant="body-default-l">
-          Customers purchase access to our applications or software services through secure online
-          checkout.
-        </Text>
-        <Text variant="body-default-l">
-          After purchase, access is granted instantly via download or account activation.
-        </Text>
-        <Text variant="body-default-l">Payments are processed securely through Stripe.</Text>
+        <Column gap="8">
+          <Row gap="12" vertical="start">
+            <Text variant="heading-default-s" onBackground="neutral-weak">
+              01
+            </Text>
+            <Text variant="body-default-l">
+              Customers purchase access to our applications or software services through secure
+              online checkout.
+            </Text>
+          </Row>
+          <Row gap="12" vertical="start">
+            <Text variant="heading-default-s" onBackground="neutral-weak">
+              02
+            </Text>
+            <Text variant="body-default-l">
+              After purchase, access is granted instantly via download or account activation.
+            </Text>
+          </Row>
+          <Row gap="12" vertical="start">
+            <Text variant="heading-default-s" onBackground="neutral-weak">
+              03
+            </Text>
+            <Text variant="body-default-l">Payments are processed securely through Stripe.</Text>
+          </Row>
+        </Column>
       </Column>
 
       <Line />
