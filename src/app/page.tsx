@@ -89,7 +89,7 @@ export default function Home() {
           What We Offer
         </Heading>
         <Text variant="body-default-l">We provide digital products including:</Text>
-        <Column as="ul" gap="6">
+        <Column as="ul" gap="4">
           <Text as="li" variant="body-default-l">
             Mobile applications (iOS & Android)
           </Text>
