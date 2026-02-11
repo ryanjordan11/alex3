@@ -109,6 +109,25 @@ export const Header = () => {
                   </Row>
                 </>
               )}
+              {routes["/company"] && (
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      prefixIcon="document"
+                      href="/company"
+                      label="Company"
+                      selected={pathname === "/company"}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton
+                      prefixIcon="document"
+                      href="/company"
+                      selected={pathname === "/company"}
+                    />
+                  </Row>
+                </>
+              )}
               {routes["/work"] && (
                 <>
                   <Row s={{ hide: true }}>

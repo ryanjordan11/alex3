@@ -1,20 +1,5 @@
-import {
-  Heading,
-  Text,
-  Button,
-  Avatar,
-  RevealFx,
-  Column,
-  Badge,
-  Row,
-  Schema,
-  Meta,
-  Line,
-} from "@once-ui-system/core";
-import { home, about, person, baseURL, routes } from "@/resources";
-import { Mailchimp } from "@/components";
-import { Projects } from "@/components/work/Projects";
-import { Posts } from "@/components/blog/Posts";
+import { Heading, Text, Column, Schema, Meta, Line } from "@once-ui-system/core";
+import { home, person, baseURL } from "@/resources";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -38,93 +23,95 @@ export default function Home() {
         image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
         author={{
           name: person.name,
-          url: `${baseURL}${about.path}`,
+          url: `${baseURL}${home.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="m">
-        <Column maxWidth="s" horizontal="center" align="center">
-          {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
-          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="16">
-            <Heading wrap="balance" variant="display-strong-l">
-              {home.headline}
-            </Heading>
-          </RevealFx>
-          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
-              {home.subline}
-            </Text>
-          </RevealFx>
-          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
-          </RevealFx>
+      <Column fillWidth gap="l" align="center">
+        <Text variant="heading-default-l" onBackground="neutral-weak" align="center">
+          TREASURES HUNTS LTD
+        </Text>
+        <Heading wrap="balance" variant="display-strong-l" align="center">
+          Digital Applications & Software Platforms
+        </Heading>
+        <Text wrap="balance" variant="heading-default-xl" onBackground="neutral-weak" align="center">
+          Innovative mobile apps and online tools designed for modern users worldwide.
+        </Text>
+      </Column>
+
+      <Line />
+
+      <Column fillWidth gap="m">
+        <Heading as="h2" variant="display-strong-xs">
+          About Us
+        </Heading>
+        <Text variant="body-default-l">
+          TREASURES HUNTS LTD is a UK-registered digital technology company focused on developing
+          and distributing mobile applications and web-based software platforms.
+        </Text>
+        <Text variant="body-default-l">
+          We build and operate proprietary digital products that are delivered electronically to
+          customers across the globe.
+        </Text>
+        <Column gap="2">
+          <Text variant="body-default-l">Registered Office:</Text>
+          <Text variant="body-default-l">71–75 Shelton Street</Text>
+          <Text variant="body-default-l">Covent Garden</Text>
+          <Text variant="body-default-l">London</Text>
+          <Text variant="body-default-l">WC2H 9JQ</Text>
+          <Text variant="body-default-l">United Kingdom</Text>
         </Column>
       </Column>
-      <RevealFx translateY="16" delay={0.6}>
-        <Projects range={[1, 1]} />
-      </RevealFx>
-      {routes["/blog"] && (
-        <Column fillWidth gap="24" marginBottom="l">
-          <Row fillWidth paddingRight="64">
-            <Line maxWidth={48} />
-          </Row>
-          <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
-            <Row flex={1} paddingLeft="l" paddingTop="24">
-              <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                Latest from the blog
-              </Heading>
-            </Row>
-            <Row flex={3} paddingX="20">
-              <Posts range={[1, 2]} columns="2" />
-            </Row>
-          </Row>
-          <Row fillWidth paddingLeft="64" horizontal="end">
-            <Line maxWidth={48} />
-          </Row>
+
+      <Line />
+
+      <Column fillWidth gap="m">
+        <Heading as="h2" variant="display-strong-xs">
+          What We Offer
+        </Heading>
+        <Text variant="body-default-l">We provide digital products including:</Text>
+        <Column gap="4">
+          <Text variant="body-default-l">• Mobile applications (iOS & Android)</Text>
+          <Text variant="body-default-l">• Web-based platforms</Text>
+          <Text variant="body-default-l">• Subscription software services</Text>
+          <Text variant="body-default-l">• Premium digital features & upgrades</Text>
+          <Text variant="body-default-l">• Licensed digital tools</Text>
         </Column>
-      )}
-      <Projects range={[2]} />
-      <Mailchimp />
+        <Text variant="body-default-l">
+          All products are delivered electronically. No physical goods are sold.
+        </Text>
+      </Column>
+
+      <Line />
+
+      <Column fillWidth gap="m">
+        <Heading as="h2" variant="display-strong-xs">
+          How It Works
+        </Heading>
+        <Text variant="body-default-l">
+          Customers purchase access to our applications or software services through secure online
+          checkout.
+        </Text>
+        <Text variant="body-default-l">
+          After purchase, access is granted instantly via download or account activation.
+        </Text>
+        <Text variant="body-default-l">Payments are processed securely through Stripe.</Text>
+      </Column>
+
+      <Line />
+
+      <Column fillWidth gap="m">
+        <Heading as="h2" variant="display-strong-xs">
+          Our Mission
+        </Heading>
+        <Text variant="body-default-l">
+          Our goal is to create practical, engaging digital experiences that provide value,
+          convenience, and innovation for users around the world.
+        </Text>
+        <Text variant="body-default-l">
+          We focus on usability, performance, and long-term product development.
+        </Text>
+      </Column>
     </Column>
   );
 }
