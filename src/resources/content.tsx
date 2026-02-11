@@ -25,6 +25,18 @@ const social: Social = [
     link: `mailto:${person.email}`,
     essential: true,
   },
+  {
+    name: "Bio",
+    icon: "document",
+    link: "https://beacons.ai/her.digital.rise",
+    essential: true,
+  },
+  {
+    name: "Facebook",
+    icon: "facebook",
+    link: "https://www.facebook.com/Alexxia.K",
+    essential: true,
+  },
 ];
 
 const home: Home = {

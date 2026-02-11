@@ -119,7 +119,7 @@ export default function CompanyPage() {
           Stripe Verification
         </Heading>
         <Text variant="body-default-l">Updated website URL:</Text>
-        <Text variant="body-default-l">https://aleksandra.vercel.app</Text>
+        <Text variant="body-default-l">https://aleksandraj.vercel.app</Text>
         <Text variant="body-default-l">Additional verification info:</Text>
         <Text variant="body-default-l">
           “This website represents TREASURES HUNTS LTD, a UK registered digital applications
